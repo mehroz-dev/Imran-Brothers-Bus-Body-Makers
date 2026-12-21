@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+/* Dark mode only. Brand red, neutrals, and darks come from the original
+   Imran Brothers palette; the gold is the site's original badge colour. */
+:root {
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --foreground: #f8f9fa;
+  --brand: #a60002;
+  --brand-dark: #8a0002;
+  --brand-bright: #e5262c;
+  --ink: #f8f9fa;
+  --muted: #9ca3af;
+  --surface: #111827;
+  --panel: #0f0f10;
+  --line: rgb(229 231 235 / 0.1);
+  --line-strong: rgb(229 231 235 / 0.2);
+  --gold: #c9a46c;
+  --blush: #f4ddd8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-bright: var(--brand-bright);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-gold: var(--gold);
+  --color-blush: var(--blush);
+  --font-sans: var(--font-plex-sans);
+  --font-serif: var(--font-plex-serif);
+  --font-mono: var(--font-plex-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-plex-sans), system-ui, sans-serif;
+}
+
+@layer base {
+  /* Keep anchored sections clear of the fixed header. */
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-serif {
+    font-family: var(--font-plex-serif), Georgia, serif;
+    font-weight: 500;
+  }
+}
+
+@layer components {
+  /* Dark liquid glass: smoked translucent fill, specular top edge, soft depth. */
+  .liquid-glass {
+    position: relative;
+    background: linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.07) 0%,
+      rgb(255 255 255 / 0.025) 100%
+    );
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      inset 0 -1px 0 rgb(0 0 0 / 0.4),
+      0 10px 40px -12px rgb(0 0 0 / 0.6);
+  }
+
+  .liquid-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      80% 120% at 90% 140%,
+      rgb(166 0 2 / 0.18),
+      transparent 60%
+    );
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(
+      rgb(255 255 255 / 0.08) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-rise {
+  animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Wireframe bus: edges draw in, nodes pulse, particles twinkle. */
+@keyframes wire-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.wire-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: wire-draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 1.2s ease-out both;
+}
+
+@keyframes node-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.45;
+  }
+}
+
+.animate-node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: node-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+@keyframes hover-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: hover-float 7s ease-in-out infinite;
+}
+
+@keyframes glow-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-4%, 5%) scale(1.08);
+  }
+}
+
+.animate-glow-drift {
+  animation: glow-drift 20s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-rise,
+  .animate-fade-in,
+  .animate-node-pulse,
+  .animate-twinkle,
+  .animate-float,
+  .animate-glow-drift {
+    animation: none;
+  }
+
+  .wire-draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+::selection {
+  background: var(--brand);
+  color: #ffffff;
+}
+
+/* Inner-page hero visuals: slow orbit rings. */
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit {
+  animation: orbit-spin 60s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-spin 90s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit,
+  .animate-orbit-reverse {
+    animation: none;
+  }
+}
+
+/* Floating WhatsApp button: ripple rings, a periodic nudge and a label
+   that slides out once after load and again on hover. */
+@keyframes wa-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes wa-nudge {
+  0%,
+  86%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  88% {
+    transform: rotate(-14deg) scale(1.08);
+  }
+  91% {
+    transform: rotate(12deg) scale(1.08);
+  }
+  94% {
+    transform: rotate(-8deg) scale(1.04);
+  }
+  97% {
+    transform: rotate(4deg) scale(1);
+  }
+}
+
+@keyframes wa-label {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateX(0.75rem);
+  }
+  8%,
+  85% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.wa-ripple {
+  animation: wa-ripple 2.4s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+}
+
+.wa-nudge {
+  animation: wa-nudge 6s ease-in-out 2s infinite;
+}
+
+.wa-label {
+  opacity: 0;
+  transform: translateX(0.75rem);
+  animation: wa-label 6s ease-in-out 2.5s 1 both;
+}
+
+.wa-float:hover .wa-label,
+.wa-float:focus-visible .wa-label {
+  animation: none;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-ripple,
+  .wa-nudge {
+    animation: none;
+  }
+
+  .wa-ripple {
+    opacity: 0;
+  }
+
+  .wa-label {
+    animation: none;
+  }
+}

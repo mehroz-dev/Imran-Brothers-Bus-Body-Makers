@@ -1,0 +1,64 @@
+import type { Metadata } from "next";
+import { AboutSection } from "@/components/AboutSection";
+import { CompanyStats } from "@/components/CompanyStats";
+import { CoreValues } from "@/components/CoreValues";
+import { GroupBanner } from "@/components/GroupBanner";
+import { OrbitEmblem } from "@/components/HeroVisuals";
+import { PageHeader } from "@/components/PageHeader";
+import { WorkshopTeam } from "@/components/WorkshopTeam";
+import { ESTABLISHED_YEAR, experienceYears, site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "About Imran Brothers · Bus Body Fabrication Lahore Since 2001",
+  },
+  description:
+    "Imran Brothers Bus Body Makers, Lahore: bus body design, fabrication, assembly and finishing since 2001.",
+  alternates: { canonical: "/about" },
+};
+
+export default function AboutPage() {
+  return (
+    <>
+      <PageHeader
+        crumb="About"
+        title="About Imran Brothers"
+        highlight="Bus Body Makers"
+        description="A Lahore-based bus body manufacturer with experience dating back to 2001."
+        visual={
+          <OrbitEmblem
+            tags={[
+              {
+                label: site.workshop.label,
+                detail: "Workshop",
+                className: "left-0 top-[10%]",
+              },
+              {
+                label: `${experienceYears()} years`,
+                detail: "Manufacturing experience",
+                className: "right-0 bottom-[22%]",
+              },
+              {
+                label: `${site.workforce} employees`,
+                detail: "Workshop team",
+                className: "left-[8%] bottom-[2%]",
+              },
+            ]}
+          >
+            <p className="font-mono text-[10px] tracking-[0.22em] text-gold uppercase sm:text-xs">
+              Since
+            </p>
+            <p className="font-serif text-5xl leading-none text-white sm:text-6xl">
+              {ESTABLISHED_YEAR}
+            </p>
+          </OrbitEmblem>
+        }
+      />
+      <AboutSection />
+      <CompanyStats variant="bar" />
+      <WorkshopTeam />
+      <CoreValues />
+      <GroupBanner />
+    </>
+  );
+}
