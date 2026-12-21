@@ -1,14 +1,14 @@
 import Link from "next/link";
-import { Button } from "@/components/Button";
-import { ArrowRight, CheckIcon, PhoneIcon } from "@/components/icons";
+import { BuildSteps } from "@/components/BuildSteps";
+import { CheckIcon } from "@/components/icons";
 import { InfoTabs } from "@/components/InfoTabs";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { PillLink } from "@/components/PillLink";
+import { QuoteCard } from "@/components/QuoteCard";
+import { SpecList } from "@/components/SpecList";
 import { type Product, productHref, quoteHref, specRows } from "@/lib/products";
 import {
   ESTABLISHED_YEAR,
   experienceYears,
-  manufacturingSteps,
-  primaryPhone,
   site,
   whyChoose,
 } from "@/lib/site";
@@ -107,41 +107,11 @@ export function ProductInfo({
           tabs={[
             {
               label: "Specifications",
-              content: (
-                <dl className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white/[0.02]">
-                  {specRows(product).map(([label, value]) => (
-                    <div
-                      key={label}
-                      className="grid gap-1 px-5 py-3.5 sm:grid-cols-[11rem_1fr] sm:gap-6"
-                    >
-                      <dt className="font-mono text-[11px] tracking-[0.18em] text-gold uppercase sm:pt-0.5">
-                        {label}
-                      </dt>
-                      <dd className="text-sm text-ink">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              ),
+              content: <SpecList rows={specRows(product)} />,
             },
             {
               label: "Build process",
-              content: (
-                <ol className="relative space-y-5 border-l border-line pl-6">
-                  {manufacturingSteps.map((step, index) => (
-                    <li key={step.title} className="relative">
-                      <span className="absolute top-0.5 -left-[2.15rem] grid h-5 w-5 place-items-center rounded-full border border-brand/50 bg-background font-mono text-[10px] text-brand-bright">
-                        {index + 1}
-                      </span>
-                      <p className="text-sm font-medium text-ink">
-                        {step.title}
-                      </p>
-                      <p className="mt-1 text-sm leading-6 text-muted">
-                        {step.description}
-                      </p>
-                    </li>
-                  ))}
-                </ol>
-              ),
+              content: <BuildSteps />,
             },
             {
               label: "Before you order",
@@ -170,36 +140,13 @@ export function ProductInfo({
         />
       </div>
 
-      {/* Quotation box */}
-      <div className="relative mt-9 overflow-hidden rounded-[1.75rem] border border-brand/30 bg-linear-to-br from-brand/20 via-panel to-panel p-6 sm:p-7">
-        <div
-          aria-hidden
-          className="absolute -top-16 -right-16 h-48 w-48 rounded-full bg-brand/30 blur-3xl"
-        />
-        <div className="relative">
-          <p className="font-mono text-[11px] tracking-[0.18em] text-gold uppercase">
-            Price
-          </p>
-          <p className="mt-1 font-serif text-2xl text-white">On request</p>
-          <p className="mt-2 text-sm leading-6 text-white/65">
-            Built to your chassis, seating capacity and design.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Button href={quoteHref(product.slug)} className="group grow">
-              Request Price
-              <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
-            </Button>
-            <WhatsAppButton className="grow" />
-          </div>
-          <a
-            href={primaryPhone.href}
-            className="mt-4 inline-flex items-center gap-2 text-sm text-white/70 transition hover:text-white"
-          >
-            <PhoneIcon className="h-4 w-4 text-brand-bright" />
-            Or call {primaryPhone.display}
-          </a>
-        </div>
-      </div>
+      <QuoteCard
+        eyebrow="Price"
+        title="On request"
+        description="Built to your chassis, seating capacity and design."
+        href={quoteHref(product.slug)}
+        action="Request Price"
+      />
 
       {/* Related bus types */}
       {seeAlso.length > 0 ? (
@@ -208,13 +155,7 @@ export function ProductInfo({
           <ul className="mt-3 flex flex-wrap gap-2">
             {seeAlso.map((item) => (
               <li key={item.slug}>
-                <Link
-                  href={productHref(item)}
-                  className="inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm text-ink transition hover:border-brand hover:text-brand-bright"
-                >
-                  {item.name}
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
+                <PillLink href={productHref(item)}>{item.name}</PillLink>
               </li>
             ))}
           </ul>

@@ -18,14 +18,7 @@ export function CompanyStats({ variant }: { variant: "intro" | "bar" }) {
             <dt className="mt-2 text-sm leading-snug text-white/55 sm:text-base">
               {stat.label}
             </dt>
-            <dd
-              className={cn(
-                "font-semibold tracking-tight text-brand-bright",
-                /^\d+$/.test(stat.value)
-                  ? "text-5xl sm:text-6xl xl:text-7xl"
-                  : "text-base leading-snug sm:text-lg",
-              )}
-            >
+            <dd className="text-5xl font-semibold tracking-tight text-brand-bright sm:text-6xl xl:text-7xl">
               {stat.count ? (
                 <CountUp value={stat.value} delay={500 + index * 120} />
               ) : (
@@ -54,14 +47,7 @@ export function CompanyStats({ variant }: { variant: "intro" | "bar" }) {
               <dt className="mt-3 max-w-[16rem] text-[11px] leading-4 font-medium tracking-[0.14em] text-white/90 uppercase">
                 {stat.label}
               </dt>
-              <dd
-                className={cn(
-                  "font-semibold tracking-tight",
-                  /^\d+$/.test(stat.value)
-                    ? "text-5xl sm:text-6xl"
-                    : "text-xl leading-snug sm:text-2xl",
-                )}
-              >
+              <dd className="text-5xl font-semibold tracking-tight sm:text-6xl">
                 {stat.value}
               </dd>
             </div>

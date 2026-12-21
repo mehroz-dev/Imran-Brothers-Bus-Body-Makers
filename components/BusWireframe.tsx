@@ -1,3 +1,5 @@
+import { seededRandom } from "@/lib/random";
+
 /**
  * Low-poly wireframe coach, drawn as a 3D model projected to SVG: glowing
  * edges, translucent facets, pulsing nodes, and a particle field. Everything
@@ -32,17 +34,6 @@ function project([x, y, z]: V3): [number, number] {
   const yr = py * Math.cos(PITCH) + zr * Math.sin(PITCH);
   const depth = zr * Math.cos(PITCH) - py * Math.sin(PITCH) + DISTANCE;
   return [(FOCAL * xr) / depth, (-FOCAL * yr) / depth];
-}
-
-/** Deterministic PRNG so server and client markup always match. */
-function mulberry32(seed: number) {
-  return () => {
-    seed |= 0;
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 function buildModel() {
@@ -301,7 +292,7 @@ export function BusWireframe({ className }: { className?: string }) {
     [-0.3, GROUND, W + 0.3],
   ];
 
-  const rand = mulberry32(7);
+  const rand = seededRandom(7);
   const particles = Array.from({ length: 38 }, () => ({
     x: minX + rand() * width,
     y: minY + rand() * height,
@@ -358,21 +349,11 @@ export function BusWireframe({ className }: { className?: string }) {
 
       {/* Ground */}
       <g mask="url(#bus-grid-mask)" className="animate-fade-in">
-        {grid.map(([a, b], i) => {
-          const [x1, y1] = project(a);
-          const [x2, y2] = project(b);
-          return (
-            <line
-              key={i}
-              x1={fmt(x1)}
-              y1={fmt(y1)}
-              x2={fmt(x2)}
-              y2={fmt(y2)}
-              stroke="#e5e7eb"
-              strokeOpacity="0.07"
-            />
-          );
-        })}
+        <path
+          d={grid.map(([a, b]) => `M${toPoints([a])}L${toPoints([b])}`).join("")}
+          stroke="#e5e7eb"
+          strokeOpacity="0.07"
+        />
       </g>
       <polygon
         points={toPoints(shadow)}
@@ -407,7 +388,7 @@ export function BusWireframe({ className }: { className?: string }) {
         ))}
 
         {/* Edges */}
-        <g filter="url(#bus-glow)" strokeLinecap="round">
+        <g filter="url(#bus-glow)" stroke="#e5262c" strokeLinecap="round">
           {segments.map(({ a, b, tier }, i) => {
             const [x1, y1] = project(a);
             const [x2, y2] = project(b);
@@ -420,7 +401,6 @@ export function BusWireframe({ className }: { className?: string }) {
                 x2={fmt(x2)}
                 y2={fmt(y2)}
                 pathLength={1}
-                stroke="#e5262c"
                 strokeOpacity={style.opacity}
                 strokeWidth={style.width}
                 className="wire-draw"

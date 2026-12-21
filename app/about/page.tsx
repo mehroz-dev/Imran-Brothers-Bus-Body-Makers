@@ -3,6 +3,7 @@ import { AboutSection } from "@/components/AboutSection";
 import { CompanyStats } from "@/components/CompanyStats";
 import { CoreValues } from "@/components/CoreValues";
 import { GroupBanner } from "@/components/GroupBanner";
+import { ORBIT_TAG_POSITIONS } from "@/components/GlassTag";
 import { OrbitEmblem } from "@/components/HeroVisuals";
 import { PageHeader } from "@/components/PageHeader";
 import { WorkshopTeam } from "@/components/WorkshopTeam";
@@ -31,17 +32,17 @@ export default function AboutPage() {
               {
                 label: site.workshop.label,
                 detail: "Workshop",
-                className: "left-0 top-[10%]",
+                className: ORBIT_TAG_POSITIONS[0],
               },
               {
                 label: `${experienceYears()} years`,
                 detail: "Manufacturing experience",
-                className: "right-0 bottom-[22%]",
+                className: ORBIT_TAG_POSITIONS[1],
               },
               {
                 label: `${site.workforce} employees`,
                 detail: "Workshop team",
-                className: "left-[8%] bottom-[2%]",
+                className: ORBIT_TAG_POSITIONS[2],
               },
             ]}
           >

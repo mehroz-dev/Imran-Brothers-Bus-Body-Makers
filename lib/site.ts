@@ -1,8 +1,8 @@
 /** Year the company was established. Experience is always derived from it. */
 export const ESTABLISHED_YEAR = 2001;
 
-export function experienceYears(now: Date = new Date()) {
-  return now.getFullYear() - ESTABLISHED_YEAR;
+export function experienceYears() {
+  return new Date().getFullYear() - ESTABLISHED_YEAR;
 }
 
 export const GROUP_NAME = "Shahbaz Sons Group";
@@ -32,12 +32,18 @@ export const site = {
     mapEmbedSrc:
       "https://maps.google.com/maps?q=31.5416454,74.2654075&z=16&output=embed",
   },
-  tagline: "Bus body manufacturing, Lahore, Pakistan",
   workforce: 54,
 };
 
 /** Direct-call number for "Call us" buttons; the same number as WhatsApp. */
 export const primaryPhone = site.phones[2];
+
+export const ssgContainers = {
+  name: "SSG Containers",
+  label: "Sister company",
+  href: "https://ssgcontainers.shahbazsonsgroup.com",
+  logo: { src: "/images/ssg-containers.png", width: 250, height: 144 },
+} as const;
 
 export const sisterBusinesses = [
   {
@@ -46,12 +52,7 @@ export const sisterBusinesses = [
     href: "https://shahbazsonsgroup.com",
     logo: { src: "/images/shahbaz-sons-group.png", width: 265, height: 144 },
   },
-  {
-    name: "SSG Containers",
-    label: "Sister company",
-    href: "https://ssgcontainers.shahbazsonsgroup.com",
-    logo: { src: "/images/ssg-containers.png", width: 250, height: 144 },
-  },
+  ssgContainers,
 ] as const;
 
 export const socials = [
@@ -87,13 +88,13 @@ export const navLinks = [
 /** Company stats block, shown on Home and About. */
 export function companyStats() {
   return [
-    { label: "Established", value: String(ESTABLISHED_YEAR), count: false },
+    { label: "Established", value: ESTABLISHED_YEAR, count: false },
     {
       label: "Years of manufacturing experience",
-      value: String(experienceYears()),
+      value: experienceYears(),
       count: true,
     },
-    { label: "Workshop employees", value: String(site.workforce), count: true },
+    { label: "Workshop employees", value: site.workforce, count: true },
   ];
 }
 

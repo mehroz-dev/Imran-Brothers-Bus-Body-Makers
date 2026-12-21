@@ -5,10 +5,8 @@ import { site } from "@/lib/site";
 /** Outline pill that opens a WhatsApp chat; pairs with the primary Button. */
 export function WhatsAppButton({
   className,
-  children = "Chat on WhatsApp",
 }: {
   className?: string;
-  children?: React.ReactNode;
 }) {
   return (
     <a
@@ -21,7 +19,7 @@ export function WhatsAppButton({
       )}
     >
       <WhatsAppIcon className="h-4 w-4 text-[#25d366]" />
-      {children}
+      Chat on WhatsApp
     </a>
   );
 }

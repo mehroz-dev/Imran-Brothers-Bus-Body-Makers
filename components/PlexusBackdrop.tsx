@@ -1,41 +1,45 @@
+import { seededRandom } from "@/lib/random";
+
 /**
  * Faint connected-node network behind dark heroes, echoing the wireframe bus.
- * Points come from a seeded PRNG so server and client markup always match.
+ * Links of equal strength share one path, which keeps the markup small.
  */
-
-function mulberry32(seed: number) {
-  return () => {
-    seed |= 0;
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 const WIDTH = 1600;
 const HEIGHT = 1000;
 const LINK_DISTANCE = 210;
 
 function buildNetwork(seed: number) {
-  const rand = mulberry32(seed);
+  const rand = seededRandom(seed);
   const points = Array.from({ length: 64 }, () => ({
     x: Math.round(rand() * WIDTH),
     y: Math.round(rand() * HEIGHT),
     r: Math.round((1.5 + rand() * 3) * 10) / 10,
   }));
-  const links: Array<[number, number, number]> = [];
+  /** Path data for the links, keyed by stroke opacity. */
+  const links = new Map<number, string>();
   points.forEach((a, i) => {
-    points.slice(i + 1).forEach((b, offset) => {
+    points.slice(i + 1).forEach((b) => {
       const d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (d < LINK_DISTANCE) links.push([i, i + 1 + offset, 1 - d / LINK_DISTANCE]);
+      if (d >= LINK_DISTANCE) return;
+      const opacity = Math.round((1 - d / LINK_DISTANCE) * 0.22 * 100) / 100;
+      links.set(
+        opacity,
+        `${links.get(opacity) ?? ""}M${a.x} ${a.y}L${b.x} ${b.y}`,
+      );
     });
   });
-  return { points, links };
+  const dots = points
+    .map(
+      ({ x, y, r }) =>
+        `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`,
+    )
+    .join("");
+  return { links: [...links], dots };
 }
 
 export function PlexusBackdrop({ seed = 11 }: { seed?: number }) {
-  const { points, links } = buildNetwork(seed);
+  const { links, dots } = buildNetwork(seed);
 
   return (
     <div
@@ -51,28 +55,16 @@ export function PlexusBackdrop({ seed = 11 }: { seed?: number }) {
         preserveAspectRatio="xMidYMid slice"
         className="absolute inset-0 h-full w-full [mask-image:radial-gradient(ellipse_90%_80%_at_60%_40%,#000_35%,transparent_85%)]"
       >
-        {links.map(([a, b, strength], i) => (
-          <line
-            key={i}
-            x1={points[a].x}
-            y1={points[a].y}
-            x2={points[b].x}
-            y2={points[b].y}
+        {links.map(([opacity, d]) => (
+          <path
+            key={opacity}
+            d={d}
             stroke="#e5262c"
-            strokeOpacity={Math.round(strength * 0.22 * 100) / 100}
+            strokeOpacity={opacity}
             strokeWidth="1"
           />
         ))}
-        {points.map((p, i) => (
-          <circle
-            key={i}
-            cx={p.x}
-            cy={p.y}
-            r={p.r}
-            fill="#a60002"
-            fillOpacity="0.55"
-          />
-        ))}
+        <path d={dots} fill="#a60002" fillOpacity="0.55" />
       </svg>
 
       {/* Fade into the page below */}

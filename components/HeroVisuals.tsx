@@ -1,36 +1,12 @@
 import { BusWireframe } from "@/components/BusWireframe";
-import { BusIcon, ServiceIcon } from "@/components/icons";
+import { GlassTag, type Tag } from "@/components/GlassTag";
+import { ServiceIcon } from "@/components/icons";
 import { cn } from "@/lib/cn";
 
 /*
  * Right-hand visuals for the inner-page heroes. They share the home hero's
  * language: glowing red wireframe lines, pulsing nodes and liquid-glass tags.
  */
-
-type Tag = { label: string; detail?: string; className: string };
-
-/** Glass label like the home hero's spec tags. */
-function GlassTag({ tag, index }: { tag: Tag; index: number }) {
-  return (
-    <div
-      className={cn(
-        "liquid-glass animate-hero-rise absolute hidden overflow-hidden rounded-xl border border-white/10 px-3.5 py-2.5 sm:block",
-        tag.className,
-      )}
-      style={{ animationDelay: `${700 + index * 180}ms` }}
-    >
-      <p className="relative flex items-center gap-2 text-xs font-medium whitespace-nowrap text-white sm:text-sm">
-        <span className="h-1.5 w-1.5 rounded-full bg-brand-bright shadow-[0_0_10px_2px_rgb(229_38_44/0.7)]" />
-        {tag.label}
-      </p>
-      {tag.detail ? (
-        <p className="relative mt-0.5 pl-3.5 font-mono text-[10px] tracking-wide whitespace-nowrap text-white/50 uppercase">
-          {tag.detail}
-        </p>
-      ) : null}
-    </div>
-  );
-}
 
 const ORBIT_NODES = [20, 95, 160, 230, 300];
 
@@ -158,25 +134,21 @@ export function OrbitEmblem({
       </div>
 
       {tags.map((tag, index) => (
-        <GlassTag key={tag.label} tag={tag} index={index} />
+        <GlassTag key={tag.label} tag={tag} delay={700 + index * 180} />
       ))}
     </div>
   );
 }
 
 type StackCard = {
-  icon?: number;
+  icon: number;
   eyebrow: string;
   title: string;
-  meta?: string;
-  /** Large figure shown on the right of the card, e.g. a seat count. */
-  figure?: string;
-  figureLabel?: string;
+  meta: string;
 };
 
 /**
- * Staggered stack of glass cards, used for Products (bus types) and
- * Projects (completed builds).
+ * Staggered stack of glass cards, used for the bus types on Products.
  */
 export function CardStack({ cards }: { cards: StackCard[] }) {
   const offsets = [
@@ -210,11 +182,7 @@ export function CardStack({ cards }: { cards: StackCard[] }) {
             >
               <div className="liquid-glass flex items-center gap-4 overflow-hidden rounded-2xl border border-white/10 p-4 shadow-[0_20px_50px_-25px_rgb(0_0_0/0.9)] sm:p-5">
                 <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 bg-brand/20 text-brand-bright shadow-[0_0_24px_-6px_rgb(229_38_44/0.8)]">
-                  {card.icon === undefined ? (
-                    <BusIcon className="h-6 w-6" />
-                  ) : (
-                    <ServiceIcon index={card.icon} className="h-5 w-5" />
-                  )}
+                  <ServiceIcon index={card.icon} className="h-5 w-5" />
                 </span>
                 <div className="relative min-w-0 flex-1">
                   <p className="font-mono text-[10px] tracking-[0.18em] text-gold uppercase">
@@ -223,24 +191,10 @@ export function CardStack({ cards }: { cards: StackCard[] }) {
                   <p className="mt-0.5 truncate font-serif text-lg text-white sm:text-xl">
                     {card.title}
                   </p>
-                  {card.meta ? (
-                    <p className="mt-0.5 truncate text-xs text-white/50">
-                      {card.meta}
-                    </p>
-                  ) : null}
+                  <p className="mt-0.5 truncate text-xs text-white/50">
+                    {card.meta}
+                  </p>
                 </div>
-                {card.figure ? (
-                  <div className="relative shrink-0 text-right">
-                    <p className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-                      {card.figure}
-                    </p>
-                    {card.figureLabel ? (
-                      <p className="font-mono text-[10px] tracking-wide text-white/45 uppercase">
-                        {card.figureLabel}
-                      </p>
-                    ) : null}
-                  </div>
-                ) : null}
               </div>
             </div>
           </li>
@@ -256,7 +210,7 @@ export function BusVisual({ tags = [] }: { tags?: Tag[] }) {
     <div className="relative -mx-4 sm:mx-0 lg:-mr-12">
       <BusWireframe className="h-auto w-full drop-shadow-[0_0_40px_rgb(166_0_2/0.25)]" />
       {tags.map((tag, index) => (
-        <GlassTag key={tag.label} tag={tag} index={index} />
+        <GlassTag key={tag.label} tag={tag} delay={700 + index * 180} />
       ))}
     </div>
   );

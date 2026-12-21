@@ -2,20 +2,18 @@ import { BusIcon } from "@/components/icons";
 import { cn } from "@/lib/cn";
 
 /**
- * Stand-in for every photo and video spot until the client's own media is
+ * Stand-in for every photo spot until the client's own media is
  * ready: a neutral grey box with a bus icon and a short label.
  */
 export function MediaPlaceholder({
-  kind = "photo",
   caption,
   className,
 }: {
-  kind?: "photo" | "video";
   /** Optional small caption above the label, e.g. "Before" or "After". */
   caption?: string;
   className?: string;
 }) {
-  const label = kind === "video" ? "Video coming soon" : "Photo coming soon";
+  const label = "Photo coming soon";
 
   return (
     <div

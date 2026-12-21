@@ -10,7 +10,6 @@ export function SectionHeading({
   accent,
   description,
   align = "left",
-  className,
 }: {
   eyebrow?: string;
   title: string;
@@ -18,15 +17,10 @@ export function SectionHeading({
   accent?: string;
   description?: string;
   align?: "left" | "center";
-  className?: string;
 }) {
   return (
     <div
-      className={cn(
-        "max-w-3xl",
-        align === "center" && "mx-auto text-center",
-        className,
-      )}
+      className={cn("max-w-3xl", align === "center" && "mx-auto text-center")}
     >
       {eyebrow ? (
         <p className="inline-flex items-center gap-3 font-mono text-xs tracking-[0.18em] text-gold uppercase">

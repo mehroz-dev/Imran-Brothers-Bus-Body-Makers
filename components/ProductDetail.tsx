@@ -1,6 +1,9 @@
-import Link from "next/link";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
+import {
+  BUS_TAG_POSITIONS,
+  ORBIT_TAG_POSITIONS,
+} from "@/components/GlassTag";
 import { BusVisual, OrbitEmblem } from "@/components/HeroVisuals";
 import { ArrowRight, ServiceIcon } from "@/components/icons";
 import { MediaPlaceholder } from "@/components/MediaPlaceholder";
@@ -12,13 +15,12 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import {
   getProduct,
   type Product,
-  productHref,
   productIntro,
   quoteHref,
   serviceDetails,
   serviceSteps,
 } from "@/lib/products";
-import { sisterBusinesses } from "@/lib/site";
+import { ssgContainers } from "@/lib/site";
 
 function DetailTable({
   rows,
@@ -49,7 +51,6 @@ export function ProductDetail({ product }: { product: Product }) {
     .map((slug) => getProduct(slug))
     .filter((item): item is Product => Boolean(item));
   const service = serviceDetails[product.slug];
-  const ssg = sisterBusinesses.find((b) => b.name === "SSG Containers");
 
   return (
     <>
@@ -64,11 +65,7 @@ export function ProductDetail({ product }: { product: Product }) {
               tags={serviceSteps.slice(0, 3).map((step, index) => ({
                 label: step,
                 detail: `Step 0${index + 1}`,
-                className: [
-                  "left-0 top-[10%]",
-                  "right-0 bottom-[22%]",
-                  "left-[8%] bottom-[2%]",
-                ][index],
+                className: ORBIT_TAG_POSITIONS[index],
               }))}
             >
               <ServiceIcon
@@ -82,17 +79,17 @@ export function ProductDetail({ product }: { product: Product }) {
                 {
                   label: "Seating",
                   detail: "Customer-specific",
-                  className: "left-[8%] top-[8%]",
+                  className: BUS_TAG_POSITIONS[0],
                 },
                 {
                   label: "AC system",
                   detail: product.acSystem ?? "AC / Non-AC",
-                  className: "right-[6%] top-[22%]",
+                  className: BUS_TAG_POSITIONS[1],
                 },
                 {
                   label: "Chassis",
                   detail: "Customer-provided or agreed",
-                  className: "bottom-[6%] right-[10%]",
+                  className: BUS_TAG_POSITIONS[2],
                 },
               ]}
             />
@@ -139,55 +136,37 @@ export function ProductDetail({ product }: { product: Product }) {
               : "grid items-start gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14"
           }
         >
-          {!isService ? (
-            <ProductGallery
-              name={product.name}
-              images={product.images}
-              className="lg:sticky lg:top-28"
-            />
-          ) : null}
-          {!isService ? (
-            <ProductInfo product={product} seeAlso={seeAlso} />
-          ) : (
+          {isService ? (
             <div>
               <SectionHeading
-                eyebrow={isService ? "Service details" : "Specification"}
-                title={isService ? "How we" : "Built to your"}
-                accent={isService ? "work." : "specification."}
+                eyebrow="Service details"
+                title="How we"
+                accent="work."
               />
-              {seeAlso.length > 0 ? (
-                <div className="mt-8">
-                  <p className="text-sm text-muted">Also see:</p>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {seeAlso.map((item) => (
-                      <li key={item.slug}>
-                        <Link
-                          href={productHref(item)}
-                          className="inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm text-ink transition hover:border-brand hover:text-brand-bright"
-                        >
-                          {item.name}
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-              {product.slug === "truck-body-container-fabrication" && ssg ? (
+              {product.slug === "truck-body-container-fabrication" ? (
                 <p className="mt-8 max-w-md text-sm leading-6 text-muted">
                   For container engineering, see our sister company{" "}
                   <a
-                    href={ssg.href}
+                    href={ssgContainers.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-brand-bright underline-offset-4 hover:underline"
                   >
-                    SSG Containers
+                    {ssgContainers.name}
                   </a>
                   .
                 </p>
               ) : null}
             </div>
+          ) : (
+            <>
+              <ProductGallery
+                name={product.name}
+                images={product.images}
+                className="lg:sticky lg:top-28"
+              />
+              <ProductInfo product={product} seeAlso={seeAlso} />
+            </>
           )}
 
           {isService && service ? (
@@ -216,7 +195,6 @@ export function ProductDetail({ product }: { product: Product }) {
           ) : null}
         </Container>
       </section>
-
     </>
   );
 }

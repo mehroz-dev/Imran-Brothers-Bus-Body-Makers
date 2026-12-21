@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import { ContactForm } from "@/components/ContactForm";
+import { Suspense } from "react";
+import { ContactForm, PrefilledContactForm } from "@/components/ContactForm";
 import { Container } from "@/components/Container";
 import { MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/icons";
+import { ORBIT_TAG_POSITIONS } from "@/components/GlassTag";
 import { OrbitEmblem } from "@/components/HeroVisuals";
 import { PageHeader } from "@/components/PageHeader";
 import { primaryPhone, site } from "@/lib/site";
@@ -54,12 +56,7 @@ const channels: { icon: typeof MailIcon; label: string; lines: Line[] }[] = [
   },
 ];
 
-export default async function ContactPage({
-  searchParams,
-}: PageProps<"/contact">) {
-  const { type } = await searchParams;
-  const defaultType = typeof type === "string" ? type : "";
-
+export default function ContactPage() {
   return (
     <>
       <PageHeader
@@ -73,17 +70,17 @@ export default async function ContactPage({
               {
                 label: primaryPhone.display,
                 detail: "Call us",
-                className: "left-0 top-[10%]",
+                className: ORBIT_TAG_POSITIONS[0],
               },
               {
                 label: site.whatsapp.display,
                 detail: "WhatsApp",
-                className: "right-0 bottom-[22%]",
+                className: ORBIT_TAG_POSITIONS[1],
               },
               {
                 label: "Request a quotation",
                 detail: "Form below",
-                className: "left-[8%] bottom-[2%]",
+                className: ORBIT_TAG_POSITIONS[2],
               },
             ]}
           >
@@ -156,7 +153,9 @@ export default async function ContactPage({
             </div>
           </div>
 
-          <ContactForm key={defaultType} defaultType={defaultType} />
+          <Suspense fallback={<ContactForm />}>
+            <PrefilledContactForm />
+          </Suspense>
         </Container>
       </section>
     </>

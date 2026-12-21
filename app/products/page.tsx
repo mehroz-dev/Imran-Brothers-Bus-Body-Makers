@@ -26,15 +26,12 @@ export default function ProductsPage() {
         description="Customized bus bodies built on your chassis, to your seating capacity and design."
         visual={
           <CardStack
-            cards={products
-              .filter((product) => product.group === "main")
-              .slice(0, 4)
-              .map((product) => ({
+            cards={products.slice(0, 4).map((product) => ({
                 icon: product.icon,
                 eyebrow: "Our services",
                 title: product.name,
-                meta: "Seating: Customer-specific",
-              }))}
+              meta: "Seating: Customer-specific",
+            }))}
           />
         }
       />

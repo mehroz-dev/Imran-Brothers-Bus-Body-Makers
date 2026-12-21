@@ -5,9 +5,7 @@
 :root {
   color-scheme: dark;
   --background: #0a0a0a;
-  --foreground: #f8f9fa;
   --brand: #a60002;
-  --brand-dark: #8a0002;
   --brand-bright: #e5262c;
   --ink: #f8f9fa;
   --muted: #9ca3af;
@@ -16,14 +14,11 @@
   --line: rgb(229 231 235 / 0.1);
   --line-strong: rgb(229 231 235 / 0.2);
   --gold: #c9a46c;
-  --blush: #f4ddd8;
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --color-brand: var(--brand);
-  --color-brand-dark: var(--brand-dark);
   --color-brand-bright: var(--brand-bright);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
@@ -32,7 +27,6 @@
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-gold: var(--gold);
-  --color-blush: var(--blush);
   --font-sans: var(--font-plex-sans);
   --font-serif: var(--font-plex-serif);
   --font-mono: var(--font-plex-mono);
@@ -44,7 +38,7 @@ html {
 
 body {
   background: var(--background);
-  color: var(--foreground);
+  color: var(--ink);
   font-family: var(--font-plex-sans), system-ui, sans-serif;
 }
 
@@ -199,22 +193,6 @@ body {
   animation: glow-drift 20s ease-in-out infinite;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-hero-rise,
-  .animate-fade-in,
-  .animate-node-pulse,
-  .animate-twinkle,
-  .animate-float,
-  .animate-glow-drift {
-    animation: none;
-  }
-
-  .wire-draw {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
-}
-
 ::selection {
   background: var(--brand);
   color: #ffffff;
@@ -233,13 +211,6 @@ body {
 
 .animate-orbit-reverse {
   animation: orbit-spin 90s linear infinite reverse;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-orbit,
-  .animate-orbit-reverse {
-    animation: none;
-  }
 }
 
 /* Floating WhatsApp button: ripple rings, a periodic nudge and a label
@@ -310,16 +281,26 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wa-ripple,
-  .wa-nudge {
+  .animate-hero-rise,
+  .animate-fade-in,
+  .animate-node-pulse,
+  .animate-twinkle,
+  .animate-float,
+  .animate-glow-drift,
+  .animate-orbit,
+  .animate-orbit-reverse,
+  .wa-nudge,
+  .wa-label,
+  .wa-ripple {
     animation: none;
+  }
+
+  .wire-draw {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 
   .wa-ripple {
     opacity: 0;
-  }
-
-  .wa-label {
-    animation: none;
   }
 }

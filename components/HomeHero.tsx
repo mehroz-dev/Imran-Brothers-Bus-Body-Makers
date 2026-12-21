@@ -1,27 +1,16 @@
 import { BusWireframe } from "@/components/BusWireframe";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
+import { BUS_TAG_POSITIONS, GlassTag } from "@/components/GlassTag";
 import { ArrowRight } from "@/components/icons";
 import { PlexusBackdrop } from "@/components/PlexusBackdrop";
 import { ESTABLISHED_YEAR, GROUP_NAME } from "@/lib/site";
 
 const specTags = [
-  {
-    label: "Steel cage frame",
-    detail: "Jig-aligned & welded",
-    className: "left-[8%] top-[8%]",
-  },
-  {
-    label: "Roof-mount AC",
-    detail: "Sized for full loads",
-    className: "right-[6%] top-[22%]",
-  },
-  {
-    label: "Built on your chassis",
-    detail: "Coach · city · staff",
-    className: "bottom-[6%] right-[10%]",
-  },
-];
+  { label: "Steel cage frame", detail: "Jig-aligned & welded" },
+  { label: "Roof-mount AC", detail: "Sized for full loads" },
+  { label: "Built on your chassis", detail: "Coach · city · staff" },
+].map((tag, index) => ({ ...tag, className: BUS_TAG_POSITIONS[index] }));
 
 /**
  * Home hero: copy on the left, the animated wireframe coach on the right,
@@ -69,7 +58,6 @@ export function HomeHero() {
           <p className="mt-5 font-mono text-[11px] tracking-[0.18em] text-white/45 uppercase">
             A {GROUP_NAME} company
           </p>
-
         </div>
 
         <div
@@ -79,19 +67,7 @@ export function HomeHero() {
           <BusWireframe className="h-auto w-full drop-shadow-[0_0_40px_rgb(166_0_2/0.25)]" />
 
           {specTags.map((tag, index) => (
-            <div
-              key={tag.label}
-              className={`liquid-glass animate-hero-rise absolute hidden overflow-hidden sm:block rounded-xl border border-white/10 px-3.5 py-2.5 ${tag.className}`}
-              style={{ animationDelay: `${1400 + index * 180}ms` }}
-            >
-              <p className="relative flex items-center gap-2 text-xs font-medium text-white sm:text-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-brand-bright shadow-[0_0_10px_2px_rgb(229_38_44/0.7)]" />
-                {tag.label}
-              </p>
-              <p className="relative mt-0.5 pl-3.5 font-mono text-[10px] tracking-wide text-white/50 uppercase">
-                {tag.detail}
-              </p>
-            </div>
+            <GlassTag key={tag.label} tag={tag} delay={1400 + index * 180} />
           ))}
         </div>
       </Container>

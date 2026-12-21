@@ -1,13 +1,18 @@
 import Link from "next/link";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
+import { BuildSteps } from "@/components/BuildSteps";
+import { BUS_TAG_POSITIONS } from "@/components/GlassTag";
 import { BusVisual } from "@/components/HeroVisuals";
-import { ArrowRight, PhoneIcon } from "@/components/icons";
+import { ArrowRight } from "@/components/icons";
 import { InfoTabs } from "@/components/InfoTabs";
 import { PageHeader } from "@/components/PageHeader";
+import { PillLink } from "@/components/PillLink";
 import { ProductGallery } from "@/components/ProductGallery";
 import { ProjectCard } from "@/components/ProjectCard";
+import { QuoteCard } from "@/components/QuoteCard";
 import { SectionHeading } from "@/components/SectionHeading";
+import { SpecList } from "@/components/SpecList";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { getProduct, productHref } from "@/lib/products";
 import {
@@ -16,14 +21,7 @@ import {
   projects,
   similarBusHref,
 } from "@/lib/projects";
-import { manufacturingSteps, primaryPhone, site } from "@/lib/site";
-
-/** Hero tag positions over the wireframe bus. */
-const TAG_POSITIONS = [
-  "left-[8%] top-[8%]",
-  "right-[6%] top-[22%]",
-  "bottom-[6%] right-[10%]",
-];
+import { site } from "@/lib/site";
 
 /** Detail page for one completed project, in the bus detail page style. */
 export function ProjectDetail({ project }: { project: Project }) {
@@ -45,7 +43,7 @@ export function ProjectDetail({ project }: { project: Project }) {
             tags={project.specs.slice(0, 3).map((spec, index) => ({
               label: spec.label.replace(/^./, (c) => c.toUpperCase()),
               detail: spec.value,
-              className: TAG_POSITIONS[index],
+              className: BUS_TAG_POSITIONS[index],
             }))}
           />
         }
@@ -121,85 +119,34 @@ export function ProjectDetail({ project }: { project: Project }) {
                   {
                     label: "Project details",
                     content: (
-                      <dl className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white/[0.02]">
-                        {project.specs.map((spec) => (
-                          <div
-                            key={spec.label}
-                            className="grid gap-1 px-5 py-3.5 sm:grid-cols-[11rem_1fr] sm:gap-6"
-                          >
-                            <dt className="font-mono text-[11px] tracking-[0.18em] text-gold uppercase sm:pt-0.5">
-                              {spec.label}
-                            </dt>
-                            <dd className="text-sm text-ink">{spec.value}</dd>
-                          </div>
-                        ))}
-                      </dl>
+                      <SpecList
+                        rows={project.specs.map(
+                          (spec) => [spec.label, spec.value] as const,
+                        )}
+                      />
                     ),
                   },
                   {
                     label: "Build process",
-                    content: (
-                      <ol className="relative space-y-5 border-l border-line pl-6">
-                        {manufacturingSteps.map((step, index) => (
-                          <li key={step.title} className="relative">
-                            <span className="absolute top-0.5 -left-[2.15rem] grid h-5 w-5 place-items-center rounded-full border border-brand/50 bg-background font-mono text-[10px] text-brand-bright">
-                              {index + 1}
-                            </span>
-                            <p className="text-sm font-medium text-ink">
-                              {step.title}
-                            </p>
-                            <p className="mt-1 text-sm leading-6 text-muted">
-                              {step.description}
-                            </p>
-                          </li>
-                        ))}
-                      </ol>
-                    ),
+                    content: <BuildSteps />,
                   },
                 ]}
               />
             </div>
 
-            {/* Similar bus box */}
-            <div className="relative mt-9 overflow-hidden rounded-[1.75rem] border border-brand/30 bg-linear-to-br from-brand/20 via-panel to-panel p-6 sm:p-7">
-              <div
-                aria-hidden
-                className="absolute -top-16 -right-16 h-48 w-48 rounded-full bg-brand/30 blur-3xl"
-              />
-              <div className="relative">
-                <p className="font-mono text-[11px] tracking-[0.18em] text-gold uppercase">
-                  Want one like this?
-                </p>
-                <p className="mt-1 font-serif text-2xl text-white">
-                  Request a similar bus
-                </p>
-                <div className="mt-5 flex flex-wrap gap-3">
-                  <Button href={similarBusHref(project)} className="group grow">
-                    Request a Quotation
-                    <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
-                  </Button>
-                  <WhatsAppButton className="grow" />
-                </div>
-                <a
-                  href={primaryPhone.href}
-                  className="mt-4 inline-flex items-center gap-2 text-sm text-white/70 transition hover:text-white"
-                >
-                  <PhoneIcon className="h-4 w-4 text-brand-bright" />
-                  Or call {primaryPhone.display}
-                </a>
-              </div>
-            </div>
+            <QuoteCard
+              eyebrow="Want one like this?"
+              title="Request a similar bus"
+              href={similarBusHref(project)}
+              action="Request a Quotation"
+            />
 
             {busType ? (
               <div className="mt-8">
                 <p className="text-sm text-muted">Bus type:</p>
-                <Link
-                  href={productHref(busType)}
-                  className="mt-3 inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm text-ink transition hover:border-brand hover:text-brand-bright"
-                >
+                <PillLink href={productHref(busType)} className="mt-3">
                   {busType.name}
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
+                </PillLink>
               </div>
             ) : null}
           </div>

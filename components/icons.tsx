@@ -12,19 +12,13 @@ export function ArrowRight({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
-export function Chevron({
-  direction,
-  className = "h-4 w-4",
-}: {
-  direction: "left" | "right";
-  className?: string;
-}) {
+export function Chevron({ direction }: { direction: "left" | "right" }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden>
+    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden>
       <path
-        d={direction === "left" ? "M15 6 9 12l6 6" : "M9 6l6 6-6 6"}
+        d={direction === "left" ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"}
         stroke="currentColor"
-        strokeWidth="1.8"
+        strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />

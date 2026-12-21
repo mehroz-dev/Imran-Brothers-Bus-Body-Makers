@@ -1,6 +1,7 @@
 "use client";
 
 import { Children, useCallback, useEffect, useRef, useState } from "react";
+import { Chevron } from "@/components/icons";
 import { cn } from "@/lib/cn";
 
 const INTERVAL_MS = 3000;
@@ -168,15 +169,7 @@ function ArrowButton({
       aria-label={direction === "left" ? "Previous project" : "Next project"}
       className="grid h-11 w-11 place-items-center rounded-full border border-line-strong bg-white/[0.03] text-ink transition hover:border-brand hover:bg-brand hover:text-white"
     >
-      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden>
-        <path
-          d={direction === "left" ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"}
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+      <Chevron direction={direction} />
     </button>
   );
 }

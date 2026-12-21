@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { ArrowRight } from "@/components/icons";
 import { products } from "@/lib/products";
@@ -47,6 +48,15 @@ function Label({
       ) : null}
     </span>
   );
+}
+
+/**
+ * The form with the project type taken from `?type=`. Reading the query on the
+ * client keeps /contact statically rendered; needs a Suspense boundary.
+ */
+export function PrefilledContactForm() {
+  const type = useSearchParams().get("type") ?? "";
+  return <ContactForm key={type} defaultType={type} />;
 }
 
 /** Opens the visitor's email client with the quotation request pre-filled. */

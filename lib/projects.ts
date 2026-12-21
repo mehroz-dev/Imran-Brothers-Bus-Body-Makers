@@ -1,7 +1,8 @@
+import type { GalleryImage } from "@/components/ProductGallery";
 import { quoteHref } from "@/lib/products";
 
 /**
- * Completed projects, shown on the home page. `category` matches a product
+ * Completed projects, shown on the home page. `category` is a product
  * slug in lib/products.ts; it sets the card's tag and the bus type that
  * "Request a Similar Bus" pre-selects. Copy is the client's own wording.
  */
@@ -14,7 +15,7 @@ export type Project = {
   category: string;
   specs: { label: string; value: string }[];
   /** Photos for the project page gallery; empty shows placeholders. */
-  images?: { src: string; alt: string }[];
+  images?: GalleryImage[];
 };
 
 export const projects: Project[] = [
