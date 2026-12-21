@@ -22,7 +22,7 @@ Next.js site for Imran Brothers Bus Body Makers, Lahore (a Shahbaz Sons Group co
 - `lib/site.ts` — company constants (phones, WhatsApp, workshop, established year, stats) and page copy
 - `lib/products.ts` — the 14 products and services; detail pages are generated from it
 - `lib/projects.ts` — completed projects, linked to products by `category`
-- Photos use `components/MediaPlaceholder.tsx` until real media is supplied
+- Bus photos live in `public/images/buses/` and are listed under `images` in `lib/products.ts` and `lib/projects.ts`; entries without photos show `components/MediaPlaceholder.tsx`
 
 ## Getting Started
 

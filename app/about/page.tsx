@@ -11,10 +11,10 @@ import { ESTABLISHED_YEAR, experienceYears, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "About Imran Brothers · Bus Body Fabrication Lahore Since 2001",
+    absolute: `About Imran Brothers · Bus Body Fabrication Lahore Since ${ESTABLISHED_YEAR}`,
   },
   description:
-    "Imran Brothers Bus Body Makers, Lahore: bus body design, fabrication, assembly and finishing since 2001.",
+    `Imran Brothers Bus Body Makers, Lahore: bus body design, fabrication, assembly and finishing since ${ESTABLISHED_YEAR}.`,
   alternates: { canonical: "/about" },
 };
 
@@ -25,7 +25,7 @@ export default function AboutPage() {
         crumb="About"
         title="About Imran Brothers"
         highlight="Bus Body Makers"
-        description="A Lahore-based bus body manufacturer with experience dating back to 2001."
+        description={`A Lahore-based bus body manufacturer with experience dating back to ${ESTABLISHED_YEAR}.`}
         visual={
           <OrbitEmblem
             tags={[

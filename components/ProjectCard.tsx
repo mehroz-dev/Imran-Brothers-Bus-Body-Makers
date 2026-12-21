@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/Button";
 import { ArrowRight } from "@/components/icons";
-import { MediaPlaceholder } from "@/components/MediaPlaceholder";
+import { CardMedia } from "@/components/CardMedia";
 import { getProduct } from "@/lib/products";
 import { type Project, projectHref, similarBusHref } from "@/lib/projects";
 
@@ -23,7 +23,7 @@ export function ProjectCard({
         aria-label={`View ${project.title}`}
         className="relative block"
       >
-        <MediaPlaceholder className="aspect-[16/9] rounded-none border-0 border-b transition group-hover/card:bg-neutral-800" />
+        <CardMedia image={project.images?.[0]} className="aspect-[16/9]" />
         {category ? (
           <span className="absolute top-4 right-4 rounded-full border border-white/15 bg-black/50 px-3 py-1 font-mono text-[11px] tracking-wide whitespace-nowrap text-white/80 uppercase backdrop-blur">
             {category.shortName}

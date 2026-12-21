@@ -28,7 +28,7 @@ export type Product = {
   icon: number;
   /**
    * Photos for the detail page gallery, e.g.
-   * `[{ src: "/products/ac-bus-body/1.jpg", alt: "AC bus body, exterior" }]`.
+   * `[{ src: "/images/buses/ac-bus-silver.jpg", alt: "AC bus body, exterior" }]`.
    * Leave empty to show "Photo coming soon" placeholders.
    */
   images?: GalleryImage[];
@@ -37,6 +37,20 @@ export type Product = {
 export const products: Product[] = [
   {
     slug: "non-ac-bus-body",
+    images: [
+      {
+        src: "/images/buses/non-ac-bus-yellow.jpg",
+        alt: "Non-AC bus body, yellow and black",
+      },
+      {
+        src: "/images/buses/non-ac-bus-white-blue.jpg",
+        alt: "Non-AC bus body, white and blue",
+      },
+      {
+        src: "/images/buses/non-ac-bus-al-madina.jpg",
+        alt: "Non-AC bus body, blue and white",
+      },
+    ],
     icon: 0,
     template: "A",
     name: "Non-AC Bus Body",
@@ -51,6 +65,20 @@ export const products: Product[] = [
   },
   {
     slug: "ac-bus-body",
+    images: [
+      {
+        src: "/images/buses/ac-bus-silver.jpg",
+        alt: "AC bus body, silver",
+      },
+      {
+        src: "/images/buses/ac-bus-orange.jpg",
+        alt: "AC bus body, orange",
+      },
+      {
+        src: "/images/buses/ac-bus-white-rear.jpg",
+        alt: "AC bus body, white, rear view",
+      },
+    ],
     icon: 1,
     template: "A",
     name: "AC Bus Body",
@@ -78,6 +106,20 @@ export const products: Product[] = [
   },
   {
     slug: "mini-bus",
+    images: [
+      {
+        src: "/images/buses/mini-bus-green.jpg",
+        alt: "Mini bus body, green and white",
+      },
+      {
+        src: "/images/buses/mini-bus-roof-carrier.jpg",
+        alt: "Mini bus body with roof carrier",
+      },
+      {
+        src: "/images/buses/mini-bus-white-yellow.jpg",
+        alt: "Mini bus body, white and yellow",
+      },
+    ],
     icon: 4,
     template: "A",
     name: "Mini Bus",
@@ -126,6 +168,12 @@ export const products: Product[] = [
   },
   {
     slug: "school-bus-body",
+    images: [
+      {
+        src: "/images/buses/school-bus-blue.jpg",
+        alt: "School bus body, blue",
+      },
+    ],
     icon: 3,
     template: "A",
     name: "School Bus Body",
@@ -139,6 +187,12 @@ export const products: Product[] = [
   },
   {
     slug: "factory-staff-bus-body",
+    images: [
+      {
+        src: "/images/buses/factory-bus-white.jpg",
+        alt: "Factory and staff bus body, white",
+      },
+    ],
     icon: 3,
     template: "A",
     name: "Factory & Staff Bus Body",

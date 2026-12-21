@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/Button";
 import { ArrowRight } from "@/components/icons";
-import { MediaPlaceholder } from "@/components/MediaPlaceholder";
+import { CardMedia } from "@/components/CardMedia";
 import { type Product, productHref, quoteHref } from "@/lib/products";
 
 export function ProductCard({ product }: { product: Product }) {
@@ -9,7 +9,7 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-[1.75rem] border border-line bg-white/[0.02] transition duration-300 hover:-translate-y-1 hover:border-brand/50">
-      <MediaPlaceholder className="aspect-[16/10] rounded-none border-0 border-b" />
+      <CardMedia image={product.images?.[0]} className="aspect-[16/10]" />
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <h3 className="font-serif text-2xl tracking-tight text-ink">
           <Link href={href} className="transition hover:text-brand-bright">

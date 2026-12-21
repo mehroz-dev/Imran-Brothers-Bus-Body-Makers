@@ -12,7 +12,7 @@ export const site = {
   shortName: "Imran Brothers",
   url: "https://imranbrothers.shahbazsonsgroup.com",
   description:
-    "Imran Brothers Bus Body Makers manufactures custom bus bodies in Lahore, Pakistan, since 2001.",
+    `Imran Brothers Bus Body Makers manufactures custom bus bodies in Lahore, Pakistan, since ${ESTABLISHED_YEAR}.`,
   email: "arainbilal596@gmail.com",
   phones: [
     { display: "+92 306 4546045", href: "tel:+923064546045" },
@@ -149,7 +149,7 @@ export const services = [
 ] as const;
 
 export const whyChoose = [
-  "Manufacturing experience since 2001",
+  `Manufacturing experience since ${ESTABLISHED_YEAR}`,
   "Skilled fabrication and assembly team",
   "Customized seating and interior layouts",
   "Modern exterior and interior designs",

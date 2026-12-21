@@ -1,5 +1,5 @@
 import { Container } from "@/components/Container";
-import { MediaPlaceholder } from "@/components/MediaPlaceholder";
+import Image from "next/image";
 import { SectionHeading } from "@/components/SectionHeading";
 import { site } from "@/lib/site";
 
@@ -14,7 +14,15 @@ export function WorkshopTeam() {
             accent="Team"
             description={`${site.workforce} skilled employees across fabrication, panelling, painting, interior fitting and electrical work.`}
           />
-          <MediaPlaceholder className="aspect-[4/3] w-full" />
+          <div className="relative aspect-[4/3] w-full">
+            <Image
+              src="/images/about/workshop-welder.jpg"
+              alt="Workshop team member welding"
+              fill
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="rounded-[1.75rem] border border-white/10 object-cover"
+            />
+          </div>
         </div>
       </Container>
     </section>

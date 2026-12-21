@@ -1,5 +1,5 @@
+import Image from "next/image";
 import { Container } from "@/components/Container";
-import { MediaPlaceholder } from "@/components/MediaPlaceholder";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ESTABLISHED_YEAR } from "@/lib/site";
 
@@ -15,7 +15,13 @@ export function AboutSection() {
 
         <div className="mt-14 grid gap-6 lg:grid-cols-12">
           <div className="relative min-h-[18rem] lg:col-span-7">
-            <MediaPlaceholder className="absolute inset-0 rounded-[2rem]" />
+            <Image
+              src="/images/about/welding-steel-frame.jpg"
+              alt="Welder fabricating a steel frame in the workshop"
+              fill
+              sizes="(min-width: 1024px) 58vw, 100vw"
+              className="rounded-[2rem] border border-white/10 object-cover"
+            />
             <div className="absolute bottom-5 left-5 rounded-xl bg-gold px-5 py-3 text-background shadow-lg">
               <p className="font-serif text-xl leading-snug">
                 Since {ESTABLISHED_YEAR}
@@ -69,7 +75,15 @@ export function AboutSection() {
             </p>
           </article>
 
-          <MediaPlaceholder className="min-h-[18rem] rounded-[2rem] lg:col-span-7" />
+          <div className="relative min-h-[18rem] lg:col-span-7">
+            <Image
+              src="/images/about/cutting-steel-tubes.jpg"
+              alt="Steel tubes being cut for a bus body frame"
+              fill
+              sizes="(min-width: 1024px) 58vw, 100vw"
+              className="rounded-[2rem] border border-white/10 object-cover"
+            />
+          </div>
 
           {[
             {

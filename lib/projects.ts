@@ -35,6 +35,12 @@ export const projects: Project[] = [
   },
   {
     slug: "al-madina-transport-2026-65-seater-non-ac-bus",
+    images: [
+      {
+        src: "/images/buses/non-ac-bus-al-madina.jpg",
+        alt: "Al Madina Transport non-AC bus",
+      },
+    ],
     name: "Al Madina Transport",
     title: "2026 Model 65-Seater Non-AC Bus",
     description:
@@ -49,6 +55,12 @@ export const projects: Project[] = [
   },
   {
     slug: "nishat-group-53-seater-school-bus",
+    images: [
+      {
+        src: "/images/buses/school-bus-blue.jpg",
+        alt: "School transportation bus, blue",
+      },
+    ],
     name: "Nishat Group",
     title: "53-Seater School Transportation Bus",
     description:
@@ -63,6 +75,12 @@ export const projects: Project[] = [
   },
   {
     slug: "nishat-group-49-seater-factory-staff-bus",
+    images: [
+      {
+        src: "/images/buses/factory-bus-white.jpg",
+        alt: "Factory staff bus, white",
+      },
+    ],
     name: "Nishat Group",
     title: "49-Seater Factory Staff Bus",
     description:
